@@ -24,7 +24,7 @@ function calculateAge(birthday: string): number {
 
 export const DATA = {
   name: "Nathan Powell",
-  location: "Manchester, United Kingdom",
+  location: "Leeds, United Kingdom",
   initials: "NP",
   url: "https://nathanpowell.uk",
   description:
@@ -106,6 +106,18 @@ export const DATA = {
 
   work: [
     {
+      company: "Pole Position Technologies",
+      href: "https://pole-position.co.uk",
+      badges: [],
+      location: "Remote",
+      title: "Founder & Lead Developer",
+      logoUrl: "https://pole-position.s3.eu-west-2.amazonaws.com/logos/Icon.png",
+      start: "Oct 2025",
+      end: "Present",
+      description:
+        "Co-founder of Pole Position, the company behind Kartify - a performance tracking platform designed for karting enthusiasts and competitive drivers. We focus on building data-driven tools that enhance driver performance, analyse lap times, and bring a more professional, analytical approach to grassroots motorsport. I contribute across product development, technical architecture, and strategic direction, helping shape the platform from concept through to growth.",
+    },
+    {
       company: "Omnibyte Technologies",
       href: "https://omnibyte.tech",
       badges: [],
@@ -115,7 +127,7 @@ export const DATA = {
       start: "Feb 2022",
       end: "Present",
       description:
-        "One of the co-founder of Omnibyte Technologies. We specialize in bespoke software development, web development, and project maintenance. Our work includes projects like the \"Drivers Hub\" and a custom Discord bot for Prime Logistics, as well as TrackSim, a job logging solution for simulation games. I handle all aspects of day-to-day company management, ensuring we deliver high-quality technology solutions to our clients around the globe.",
+        "One of the co-founders of Omnibyte Technologies. We specialise in bespoke software development, web development, and long-term project maintenance. Our work includes Checkalytics - a checklist and reporting system designed for structured operational workflows - and TrackSim, a job logging solution built for simulation environments such as Euro Truck Simulator 2 and American Truck Simulator. I manage all aspects of day-to-day company operations, ensuring we consistently deliver high-quality, scalable technology solutions to clients worldwide.",
     },
     {
       company: "Roco Technology Group",
@@ -166,7 +178,65 @@ export const DATA = {
       end: "2021",
     },
   ],
-  projects: [
+  projects: [{
+      title: "Kartify",
+      associated: "Pole Position Technologies",
+      role: 'Software Developer',
+      href: "https://kartify.live",
+      dates: "Sep 2024 - Present",
+      active: true,
+      description:
+          "Kartify - Your Ultimate Karting Companion! is a platform for logging karting lap times, tracking performance across various tracks, and viewing progression for users. On an average day, we are processing between 11-19 requests per second.",
+      technologies: [
+        "Next.js",
+        "Typescript",
+        "PostgreSQL",
+        "TailwindCSS",
+        "NextUI",
+        "Python",
+        "Django",
+        "Django Rest Framework",
+        "Redis",
+        "Redis Queue"
+      ],
+      links: [
+        {
+          type: "Website",
+          href: "https://kartify.live",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "https://kartify-assets-prod.s3.eu-west-2.amazonaws.com/kartify-profile.png",
+      video: "",
+    },
+    {
+  title: "Checkalytics",
+  associated: "Omnibyte Technologies",
+  role: "Software Developer",
+  href: "https://checkalytics.com",
+  dates: "2025 - Present",
+  active: true,
+  description:
+    "Checkalytics is a digital checklist and compliance platform built for healthcare environments. It enables organisations to replace paper-based processes with structured digital workflows, complete daily, weekly, and monthly tasks, and generate audit-ready reports. The platform includes real-time alerts, role-based access, and smart validation to ensure accuracy, improve accountability, and streamline operational compliance across teams.",
+  technologies: [
+    "Next.js",
+    "Typescript",
+    "TailwindCSS",
+    "Django",
+    "Django Rest Framework",
+    "MySQL",
+    "Docker"
+  ],
+  links: [
+    {
+      type: "Website",
+      href: "https://checkalytics.com",
+      icon: <Icons.globe className="size-3" />,
+    },
+  ],
+  image: "https://checkalytics.com/happydoctors.png",
+  video: "",
+},
     {
       title: "Mogul®",
       associated: 'Roco Technology Group',
@@ -197,67 +267,6 @@ export const DATA = {
       video: "/mogul.mp4",
     },
     {
-      title: "Kartify",
-      associated: null,
-      role: 'Software Developer',
-      href: "https://kartify.live",
-      dates: "Sep 2024 - Present",
-      active: true,
-      description:
-          "Kartify - Your Ultimate Karting Companion! is a platform for logging karting lap times, tracking performance across various tracks, and viewing progression for users. On an average day, we are processing between 11-19 requests per second.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "PostgreSQL",
-        "TailwindCSS",
-        "NextUI",
-        "Python",
-        "Django",
-        "Django Rest Framework",
-        "Redis",
-        "Redis Queue"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://kartify.live",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "https://i.imgur.com/4WvYhqE.png",
-      video: "",
-    },
-    {
-      title: "VTC Gateway",
-      associated: 'Omnibyte Technologies',
-      role: 'Co-Founder',
-      href: "https://vtcgateway.com",
-      dates: "Dec 2023 - Present",
-      active: true,
-      description:
-        "Welcome to VTC Gateway, your ultimate online hub for virtual trucking adventures! Dive into the open road with friends or virtual trucking companies, where you can enjoy robust customization, user-friendly features, and a thriving community. Create or join a virtual trucking company and embark on epic journeys tailored to your preferences. At VTC Gateway, we put you in control—experience trucking like never before. Visit our website today and start your journey!",
-      technologies: [
-          "Next.js",
-          "Typescript",
-          "MySQL",
-          "TailwindCSS",
-          "Stripe",
-          "NextUI",
-          "Python",
-          "Django",
-          "Django Rest Framework"
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://vtcgateway.com",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "https://i.imgur.com/GnNwYcT.png",
-      video: "",
-    },
-    {
       title: "Simulator Hits Website & Panel",
       associated: null,
       role: 'Software Engineer Consultant',
@@ -282,7 +291,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "https://i.imgur.com/SWaYNbB.png",
+      image: "https://external-content.duckduckgo.com/iu/?u=https://i.imgur.com/SWaYNbB.png",
       video: "",
     },
     {
@@ -370,7 +379,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "https://i.imgur.com/DDabFuY.png",
+      image: "https://external-content.duckduckgo.com/iu/?u=https://i.imgur.com/DDabFuY.png",
       video: "",
     }
   ],
