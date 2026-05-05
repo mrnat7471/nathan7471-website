@@ -110,7 +110,7 @@ export const DATA = {
       href: "https://pole-position.co.uk",
       badges: [],
       location: "Remote",
-      title: "Founder & Lead Developer",
+      title: "Founder",
       logoUrl: "https://pole-position.s3.eu-west-2.amazonaws.com/logos/Icon.png",
       start: "Oct 2025",
       end: "Present",
