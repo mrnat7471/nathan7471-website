@@ -211,17 +211,39 @@ export default function Page() {
 
       {/* How I got here */}
       <section className="reveal border-t border-dashed border-line py-16 md:py-20">
-        <div className="grid gap-8 md:grid-cols-[10rem_1fr]">
-          <p className="font-hand text-2xl text-soft md:pt-2 md:text-right">grab a cuppa</p>
-          <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl font-semibold">How I got here</h2>
-            <div className="mt-5 space-y-4 font-serif text-lg leading-relaxed text-soft md:text-xl">
-              {DATA.origin.map((para) => (
-                <p key={para}>{para}</p>
-              ))}
-            </div>
-          </div>
+        <div className="flex items-baseline gap-4">
+          <h2 className="font-serif text-3xl font-semibold">How I got here</h2>
+          <p className="-rotate-2 font-hand text-2xl text-soft">grab a cuppa</p>
         </div>
+        <ol className="ml-2 mt-10 border-l-2 border-dashed border-clay/30">
+          {DATA.chapters.map((c, i) => (
+            <li
+              key={c.title}
+              className="reveal relative grid gap-6 pb-12 pl-8 last:pb-0 md:grid-cols-[1fr_13rem] md:gap-10 md:pl-10"
+            >
+              <span
+                aria-hidden
+                className="absolute -left-[9px] top-2 size-4 rounded-full border-2 border-clay bg-paper"
+              />
+              <div className="max-w-2xl">
+                <p className="font-hand text-2xl leading-none text-clay">{c.when}</p>
+                <h3 className="mt-1 font-serif text-2xl font-semibold">{c.title}</h3>
+                <p className="mt-2 text-lg leading-relaxed text-soft">{c.text}</p>
+              </div>
+              {c.photo && (
+                <div className="max-w-[13rem]">
+                  <Polaroid
+                    photo={c.photo}
+                    alt={c.alt ?? ""}
+                    caption={c.caption}
+                    tilt={tilts[i % tilts.length]}
+                    sizes="208px"
+                  />
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Life lately */}

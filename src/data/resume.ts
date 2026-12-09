@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import dinner from "@/photos/turkey-dinner.jpg";
 import poland from "@/photos/poland.jpg";
 import portugal from "@/photos/portugal.jpg";
@@ -74,15 +75,49 @@ export const DATA = {
     },
   ],
 
-  // Nathan's own story, lightly edited
-  origin: [
-    "I've always been the tech one. From primary school right through to college I was \"Old Man\" or \"the IT guy\", the kid who got called up in front of 300 people in assembly to fix the laptop.",
-    "Funny thing is, I never planned to be a programmer. I wanted to be a pilot. At 16 I went to aviation college, and after a year I knew it wasn't right for me. So I went to an open day at Calderdale College, someone showed me Python for the first time, I wrote my first few lines of code, and I signed up that same day.",
-    "I'm not great at exams (or spelling), but I put everything into what I do. I came out with D*D*D in my BTEC, the same as two A*s and an A, and that got me my first job as a programmer at Roco Technology Group. Hugh gave me my first real chance there. I learned skills I still use every day, got to do things most developers never do, and when I wanted to start my own company, he was the one who told me to go for it.",
-    "So in 2022 I started Omnibyte. Our first project was the Prime Logistics drivers' hub, which is how I met Matt, who runs that community and is now my business partner. He knew a bit of code back then; I taught him what I knew and we grew together. When Navio, the service hubs like ours relied on, shut down in early 2023, we were in the same boat as loads of other communities, so we built the replacement. That became TrackSim, Omnibyte's first big SaaS, and it's still going strong.",
-    "2025 was a big one. I finished my degree apprenticeship, and in the same year Roco made my role redundant. It was the first real knock of my career, but it gave me the push to back myself.",
-    "These days I split my week between dispatching aircraft at Leeds Bradford Airport (so the aviation dream came true, sort of) and building software through Omnibyte. The goal is to make Omnibyte my full-time job. If you're reading this, you might be part of how that happens.",
-  ],
+  // Nathan's story in chapters. Add photo/alt/caption to a chapter to show a Polaroid beside it.
+  chapters: [
+    {
+      when: "school days",
+      title: "The IT guy",
+      text: "From primary school right through to college I was \"Old Man\" or \"the IT guy\", the kid called up in front of 300 people in assembly to fix the laptop.",
+    },
+    {
+      when: "2018",
+      title: "Plan A: be a pilot",
+      text: "Funny thing is, I never planned to be a programmer. At 16 I went to aviation college. A year in, I knew it wasn't right for me.",
+    },
+    {
+      when: "2019",
+      title: "Hello, Python",
+      text: "At a Calderdale College open day someone showed me Python for the first time. I wrote my first few lines of code and signed up that same day.",
+    },
+    {
+      when: "2021",
+      title: "D*D*D and a first job",
+      text: "I'm not great at exams (or spelling), but I put everything into what I do: D*D*D, the same as two A*s and an A. Hugh at Roco Technology Group gave me my first real chance, and I learned skills there I still use every day.",
+    },
+    {
+      when: "2022",
+      title: "Starting Omnibyte",
+      text: "When I wanted to start my own company, Hugh told me to go for it. Omnibyte's first project was the Prime Logistics drivers' hub, which I'd been building since 2021. That's where I met Matt, who runs the community and is now my business partner. I taught him what I knew and we grew together.",
+    },
+    {
+      when: "2023",
+      title: "Navio shuts down. We build TrackSim.",
+      text: "The service hubs like ours relied on closed, leaving loads of communities stuck. So we built the replacement. TrackSim was Omnibyte's first big SaaS, and it's still going strong.",
+    },
+    {
+      when: "2025",
+      title: "Degree done. Job gone.",
+      text: "I finished my degree apprenticeship, and the same year Roco made my role redundant. The first real knock of my career, and the push I needed to back myself.",
+    },
+    {
+      when: "now",
+      title: "Back in aviation, sort of",
+      text: "I split my week between dispatching aircraft at Leeds Bradford Airport and building software through Omnibyte. The goal is to make Omnibyte my full-time job. If you're reading this, you might be part of how that happens.",
+    },
+  ] as { when: string; title: string; text: string; photo?: StaticImageData; alt?: string; caption?: string }[],
 
   // Client quotes; the "Kind words" section stays hidden while this is empty
   quotes: [] as { text: string; name: string; role: string }[],
@@ -96,6 +131,7 @@ export const DATA = {
   ],
 
   jobs: [
+    { when: "2025 – now", what: "Aircraft Dispatcher, Leeds Bradford Airport" },
     { when: "2022 – now", what: "Founder, Omnibyte Technologies" },
     { when: "2021 – 2025", what: "Software Engineer, Roco Technology Group" },
     { when: "2020 – 2022", what: "Freelance web developer" },
