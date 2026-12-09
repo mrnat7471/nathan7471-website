@@ -410,17 +410,51 @@ export default function Page() {
             wherever I am, you&apos;ll hear back from me.
           </p>
         </div>
-        <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-          {DATA.travel.map((t, i) => (
-            <li key={t.caption} className="settle" style={{ animationRange: `entry ${i * 10}% entry 100%` }}>
-              <Polaroid
-                {...t}
-                tilt={tilts[i % tilts.length]}
-                sizes="(min-width: 1024px) 190px, (min-width: 640px) 30vw, 45vw"
-              />
-            </li>
-          ))}
-        </ul>
+        <div className="relative mt-12">
+          {/* Dotted flight path hopping from trip to trip, then taking off for the next one */}
+          <svg
+            aria-hidden
+            viewBox="0 0 1000 112"
+            preserveAspectRatio="none"
+            className="absolute inset-x-0 top-0 hidden h-28 text-clay/70 lg:block"
+          >
+            <path
+              d="M90 104 Q 186 6 283 104 Q 390 6 497 104 Q 610 6 723 104 Q 816 6 910 104 Q 945 40 975 22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeDasharray="2 8"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <svg
+            aria-hidden
+            viewBox="0 0 24 24"
+            className="absolute -top-2 right-0 hidden size-8 rotate-[60deg] text-clay lg:block"
+          >
+            <path
+              fill="currentColor"
+              d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+            />
+          </svg>
+
+          <ul className="relative grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:flex lg:items-start lg:justify-center lg:pt-28">
+            {DATA.travel.map((t, i) => (
+              <li
+                key={t.caption}
+                className={`settle lg:-mx-1.5 lg:hover:z-10 ${["lg:mt-4 lg:w-44", "lg:mt-12 lg:w-44", "lg:mt-0 lg:w-60", "lg:mt-10 lg:w-44", "lg:mt-2 lg:w-44"][i]}`}
+                style={{ animationRange: `entry ${i * 10}% entry 100%` }}
+              >
+                <Polaroid
+                  {...t}
+                  tilt={tilts[i % tilts.length]}
+                  sizes="(min-width: 1024px) 240px, (min-width: 640px) 30vw, 45vw"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* CV: a lined index card; every line height is a multiple of 2rem so text sits on the rules */}
