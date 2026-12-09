@@ -5,6 +5,8 @@ import portugal from "@/photos/portugal.jpg";
 import paragliding from "@/photos/turkey-paragliding.jpg";
 import spain from "@/photos/spain.jpg";
 import malta from "@/photos/malta.jpg";
+import rocoMatt from "@/photos/roco-matt.jpg";
+import airport from "@/photos/airport.jpg";
 
 export const DATA = {
   name: "Nathan Powell",
@@ -104,7 +106,10 @@ export const DATA = {
     {
       when: "2022",
       title: "Starting Omnibyte",
-      text: "When I wanted to start my own company, Hugh told me to go for it. Omnibyte's first project was the Prime Logistics drivers' hub, which I'd been building since 2021. That's where I met Matt, who runs the community and is now my business partner. I taught him what I knew and we grew together.",
+      text: "When I wanted to start my own company, Hugh told me to go for it. Omnibyte's first project was the Prime Logistics drivers' hub, which I'd been building since 2021. That's where I met Matt, who runs the community and is now my business partner. I taught him what I knew and we grew together. He picked up skills Roco needed too, so I got him a job there alongside me.",
+      photo: rocoMatt,
+      alt: "Selfie of Nathan and Matt in the Roco office, under wooden roof beams",
+      caption: "me & Matt at Roco",
     },
     {
       when: "2023",
@@ -120,6 +125,9 @@ export const DATA = {
       when: "now",
       title: "Back in aviation, sort of",
       text: "I split my week between dispatching aircraft at Leeds Bradford Airport and building software through Omnibyte. The goal is to make Omnibyte my full-time job. If you're reading this, you might be part of how that happens.",
+      photo: airport,
+      alt: "Nathan in a hi-vis vest giving two thumbs up on the steps of a plane at Leeds Bradford Airport",
+      caption: "at work, Leeds Bradford",
     },
   ] as { when: string; title: string; text: string; photo?: StaticImageData; video?: string; poster?: string; alt?: string; caption?: string }[],
 
