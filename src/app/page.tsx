@@ -212,10 +212,10 @@ export default function Page() {
       {/* How I got here */}
       <section className="reveal border-t border-dashed border-line py-16 md:py-20">
         <div className="grid gap-8 md:grid-cols-[10rem_1fr]">
-          <p className="font-hand text-2xl text-soft md:pt-2 md:text-right">the short version</p>
+          <p className="font-hand text-2xl text-soft md:pt-2 md:text-right">grab a cuppa</p>
           <div className="max-w-2xl">
             <h2 className="font-serif text-3xl font-semibold">How I got here</h2>
-            <div className="mt-5 space-y-4 font-serif text-xl leading-relaxed text-soft">
+            <div className="mt-5 space-y-4 font-serif text-lg leading-relaxed text-soft md:text-xl">
               {DATA.origin.map((para) => (
                 <p key={para}>{para}</p>
               ))}

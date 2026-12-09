@@ -74,11 +74,14 @@ export const DATA = {
     },
   ],
 
-  // Draft from the CV facts; Nathan to check the wording
+  // Nathan's own story, lightly edited
   origin: [
-    "I did a BTEC in Computing at Calderdale College, and by 18 I was freelancing, building websites for anyone who'd let me.",
-    "In 2021 I joined Roco Technology Group as a software engineer and kept studying alongside the job, first with Estio and then a degree at BPP.",
-    "In 2022, at 19, I started Omnibyte. Since 2025 it's been my full-time focus: working directly with businesses like the urgent care team in Milton Keynes, and looking after what we build together.",
+    "I've always been the tech one. From primary school right through to college I was \"Old Man\" or \"the IT guy\", the kid who got called up in front of 300 people in assembly to fix the laptop.",
+    "Funny thing is, I never planned to be a programmer. I wanted to be a pilot. At 16 I went to aviation college, and after a year I knew it wasn't right for me. So I went to an open day at Calderdale College, someone showed me Python for the first time, I wrote my first few lines of code, and I signed up that same day.",
+    "I'm not great at exams (or spelling), but I put everything into what I do. I came out with D*D*D in my BTEC, the same as two A*s and an A, and that got me my first job as a programmer at Roco Technology Group. Hugh gave me my first real chance there. I learned skills I still use every day, got to do things most developers never do, and when I wanted to start my own company, he was the one who told me to go for it.",
+    "So in 2022 I started Omnibyte. Our first project was the Prime Logistics drivers' hub, which is how I met Matt, who runs that community and is now my business partner. He knew a bit of code back then; I taught him what I knew and we grew together. When Navio, the service hubs like ours relied on, shut down in early 2023, we were in the same boat as loads of other communities, so we built the replacement. That became TrackSim, Omnibyte's first big SaaS, and it's still going strong.",
+    "2025 was a big one. I finished my degree apprenticeship, and in the same year Roco made my role redundant. It was the first real knock of my career, but it gave me the push to back myself.",
+    "These days I split my week between dispatching aircraft at Leeds Bradford Airport (so the aviation dream came true, sort of) and building software through Omnibyte. The goal is to make Omnibyte my full-time job. If you're reading this, you might be part of how that happens.",
   ],
 
   // Client quotes; the "Kind words" section stays hidden while this is empty
