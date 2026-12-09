@@ -108,18 +108,13 @@ export default function Page() {
           />
           <p
             aria-hidden
-            className="rise absolute -top-20 right-16 z-20 hidden rotate-3 font-hand text-2xl text-soft [animation-delay:1.2s] lg:block"
+            className="rise absolute -left-28 top-[33%] z-20 hidden -rotate-2 items-center font-hand text-2xl text-soft [animation-delay:1.2s] lg:flex"
           >
             that&apos;s me
-            <svg viewBox="0 0 48 48" className="-mt-1 ml-auto mr-10 block h-12 w-12 text-soft">
-              <path
-                d="M40 4 C 38 22, 26 34, 10 42 M10 42 L 13 31 M10 42 L 21 43"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            <svg viewBox="0 0 108 32" className="ml-1 h-8 w-28 overflow-visible">
+              {/* paper-coloured halo keeps the arrow visible over the photo */}
+              <path d="M2 8 C 30 0, 70 2, 104 24 M104 24 L 92 25 M104 24 L 100 12" fill="none" stroke="#f6efe4" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M2 8 C 30 0, 70 2, 104 24 M104 24 L 92 25 M104 24 L 100 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </p>
           <Polaroid
