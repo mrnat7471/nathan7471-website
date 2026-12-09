@@ -14,8 +14,8 @@ export const DATA = {
   description:
     "I'm Nathan, a Leeds-based software developer. I come and see how your business works, build the software your team actually needs, and stick around to look after it.",
   email: "nathan@omnibyte.tech",
-  // shortcut: empty until Nathan's Cal.com link exists; booking buttons fall back to email
-  calUrl: "",
+  // When empty, booking buttons fall back to email
+  calUrl: "https://cal.com/nathan-powell/quick-call",
   cvUrl: "/Nathan-Powell-CV.pdf",
   company: "Omnibyte Technologies Limited",
 
