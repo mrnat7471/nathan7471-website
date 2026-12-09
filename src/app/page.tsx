@@ -273,7 +273,7 @@ export default function Page() {
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
           {DATA.travel.map((t, i) => (
-            <li key={t.caption} className="settle" style={{ animationRange: `entry ${i * 6}% cover ${30 + i * 6}%` }}>
+            <li key={t.caption} className="settle" style={{ animationRange: `entry ${i * 10}% entry 100%` }}>
               <Polaroid
                 {...t}
                 tilt={tilts[i % tilts.length]}
@@ -284,35 +284,44 @@ export default function Page() {
         </ul>
       </section>
 
-      {/* CV */}
+      {/* CV: a lined index card; every line height is a multiple of 2rem so text sits on the rules */}
       <section id="cv" className="reveal border-t border-dashed border-line py-16 md:py-20">
-        <h2 className="font-serif text-3xl font-semibold">The boring-but-useful bit</h2>
-        <div className="mt-8 grid gap-10 md:grid-cols-2">
-          {[
-            ["Work", DATA.jobs],
-            ["Education", DATA.education],
-          ].map(([heading, rows]) => (
-            <div key={heading as string}>
-              <h3 className="text-xs font-medium uppercase tracking-widest text-clay">
-                {heading as string}
-              </h3>
-              <dl className="mt-3 space-y-2">
-                {(rows as { when: string; what: string }[]).map((r) => (
-                  <div key={r.what} className="grid grid-cols-[7.5rem_1fr] gap-3">
-                    <dt className="text-faint">{r.when}</dt>
-                    <dd>{r.what}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))}
+        <div className="flex items-baseline gap-4">
+          <h2 className="font-serif text-3xl font-semibold">On paper</h2>
+          <p className="-rotate-2 font-hand text-2xl text-soft">the boring-but-useful bit</p>
         </div>
-        <p className="mt-8 text-soft">
-          Day to day I work in Next.js, TypeScript, Python/Django and PostgreSQL.{" "}
-          <a href={DATA.cvUrl} className={link}>
-            Download my CV (PDF)
-          </a>
-        </p>
+        <div className="index-card mt-10 -rotate-[0.6deg] bg-white py-8 pl-14 pr-6 leading-8 shadow-[0_12px_28px_rgba(60,40,30,0.16)] sm:pl-20 sm:pr-10">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-12">
+            {[
+              ["Work", DATA.jobs],
+              ["Education", DATA.education],
+            ].map(([heading, rows]) => (
+              <div key={heading as string}>
+                <h3 className="font-hand text-3xl leading-8 text-clay">{heading as string}</h3>
+                <dl>
+                  {(rows as { when: string; what: string }[]).map((r) => (
+                    <div key={r.what} className="grid grid-cols-[6.5rem_1fr] gap-x-3">
+                      <dt className="font-hand text-xl leading-8 text-soft">{r.when}</dt>
+                      <dd className="leading-8">{r.what}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8">
+            <p className="text-soft">
+              <span className="font-hand text-xl text-clay">tools: </span>
+              Next.js, TypeScript, Python/Django, PostgreSQL
+            </p>
+            <a
+              href={DATA.cvUrl}
+              className="font-hand text-2xl text-clay underline decoration-wavy decoration-1 underline-offset-4 hover:decoration-2"
+            >
+              grab the full CV (PDF) ↓
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Let's chat */}
