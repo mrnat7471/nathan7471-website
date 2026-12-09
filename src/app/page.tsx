@@ -194,27 +194,27 @@ export default function Page() {
         </p>
       </section>
 
-      {/* The story */}
-      <section id="work" className="reveal border-t border-dashed border-line py-16 md:py-20">
+      {/* The story: sized to fit one laptop screen; stacks on phones */}
+      <section id="work" className="reveal border-t border-dashed border-line py-16 md:py-12">
         <p className="text-sm text-faint">
           {story.product} × {story.client}
         </p>
-        <h2 className="mt-2 max-w-3xl font-serif text-3xl font-semibold leading-tight md:text-4xl">
-          From &ldquo;we&apos;ll find out at the audit&rdquo; to &ldquo;we found
-          out this morning.&rdquo;
+        <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight lg:text-[1.75rem]">
+          From &ldquo;we&apos;ll find out at the audit&rdquo; to &ldquo;we found out this morning.&rdquo;
         </h2>
-        <div className="mt-12 grid items-start gap-14 md:grid-cols-2 md:gap-10">
+
+        <div className="mt-8 grid items-center gap-10 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.15fr] lg:gap-8">
           {/* Before: a paper checklist with a missed box */}
           <figure>
-            <p className="font-hand text-3xl text-clay">Before</p>
-            <div className="relative mx-auto mt-4 max-w-sm -rotate-2 rounded-md bg-[#fffdf7] px-7 pb-7 pt-10 shadow-[0_12px_28px_rgba(60,40,30,0.16)]">
-              <div aria-hidden className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rounded-md bg-ink/80" />
-              <p className="font-hand text-2xl">Daily checks</p>
-              <ul className="mt-3 space-y-2 font-hand text-xl text-biro">
+            <p className="font-hand text-2xl text-clay">Before</p>
+            <div className="relative mx-auto mt-3 max-w-[17rem] -rotate-2 rounded-md bg-[#fffdf7] px-6 pb-5 pt-8 shadow-[0_12px_28px_rgba(60,40,30,0.16)]">
+              <div aria-hidden className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rounded-md bg-ink/80" />
+              <p className="font-hand text-xl">Daily checks</p>
+              <ul className="mt-2 space-y-1 font-hand text-lg text-biro">
                 {["Emergency trolley", "Fridge temperatures", "Oxygen levels", "Controlled drugs count", "Room cleaned"].map(
                   (item, n) => (
-                    <li key={item} className="flex items-center gap-3 border-b border-[#dbe5ef] pb-1">
-                      <span className="grid size-5 place-items-center border border-biro/60 text-base leading-none">
+                    <li key={item} className="flex items-center gap-2.5 border-b border-[#dbe5ef] pb-0.5">
+                      <span className="grid size-4 place-items-center border border-biro/60 text-sm leading-none">
                         {n === 2 ? "" : "✓"}
                       </span>
                       <span className={n === 2 ? "relative" : ""}>
@@ -222,7 +222,7 @@ export default function Page() {
                         {n === 2 && (
                           <span
                             aria-hidden
-                            className="absolute -inset-x-3 -inset-y-1 rotate-[-3deg] rounded-[50%] border-2 border-[#c0392b]/70"
+                            className="absolute -inset-x-2.5 -inset-y-0.5 rotate-[-3deg] rounded-[50%] border-2 border-[#c0392b]/70"
                           />
                         )}
                       </span>
@@ -230,38 +230,37 @@ export default function Page() {
                   )
                 )}
               </ul>
-              <p className="mt-4 rotate-[-2deg] font-hand text-xl leading-tight text-[#c0392b]">
+              <p className="mt-3 rotate-[-2deg] font-hand text-lg leading-tight text-[#c0392b]">
                 missed&hellip; nobody knew until the audit, 3 weeks later
               </p>
             </div>
-            <figcaption className="mt-6 leading-relaxed text-soft">{story.before}</figcaption>
           </figure>
 
           {/* Now: notifications that arrive as you scroll */}
           <figure>
-            <p className="font-hand text-3xl text-clay">Now</p>
-            <div className="relative mx-auto mt-4 max-w-[19rem] rounded-[2.2rem] border-[10px] border-ink bg-[#ece3d6] px-3 pb-8 pt-10 shadow-[0_12px_28px_rgba(60,40,30,0.18)]">
-              <div aria-hidden className="absolute left-1/2 top-2 h-4 w-20 -translate-x-1/2 rounded-full bg-ink" />
-              <p className="text-center text-4xl font-light tracking-tight text-ink/80">09:42</p>
-              <ul className="mt-6 space-y-2.5">
+            <p className="font-hand text-2xl text-clay">Now</p>
+            <div className="relative mx-auto mt-3 max-w-[15.5rem] rounded-[2rem] border-8 border-ink bg-[#ece3d6] px-2.5 pb-5 pt-8 shadow-[0_12px_28px_rgba(60,40,30,0.18)]">
+              <div aria-hidden className="absolute left-1/2 top-2 h-3.5 w-16 -translate-x-1/2 rounded-full bg-ink" />
+              <p className="text-center text-2xl font-light tracking-tight text-ink/80">09:42</p>
+              <ul className="mt-3 space-y-2">
                 {[
-                  { time: "09:01", title: "Oxygen levels check missed", body: "Treatment room 2 · was due 09:00", icon: "!" },
-                  { time: "09:15", title: "Reminder sent to shift lead", body: "Still outstanding · chasing automatically", icon: "↻" },
-                  { time: "09:42", title: "Oxygen levels checked", body: "Signed off · logged for the audit", icon: "✓" },
+                  { time: "09:01", title: "Oxygen levels check missed", body: "Treatment room 2 · due 09:00", icon: "!" },
+                  { time: "09:15", title: "Reminder sent to shift lead", body: "Chasing automatically", icon: "↻" },
+                  { time: "09:42", title: "Oxygen levels checked", body: "Signed off · logged for audit", icon: "✓" },
                 ].map((n, k) => (
                   <li
                     key={n.title}
-                    className="pop flex gap-3 rounded-2xl bg-white/95 p-3 shadow-sm"
+                    className="pop flex gap-2.5 rounded-xl bg-white/95 p-2.5 shadow-sm"
                     style={{ animationRange: `cover ${10 + k * 8}% cover ${25 + k * 8}%` }}
                   >
                     <span
                       aria-hidden
-                      className={`grid size-8 shrink-0 place-items-center rounded-lg text-sm font-semibold text-white ${k === 2 ? "bg-[#3f7d4e]" : "bg-clay"}`}
+                      className={`grid size-7 shrink-0 place-items-center rounded-lg text-xs font-semibold text-white ${k === 2 ? "bg-[#3f7d4e]" : "bg-clay"}`}
                     >
                       {n.icon}
                     </span>
-                    <span className="min-w-0 text-sm leading-snug">
-                      <span className="flex justify-between gap-2 text-xs text-faint">
+                    <span className="min-w-0 text-[0.8rem] leading-snug">
+                      <span className="flex justify-between gap-2 text-[0.7rem] text-faint">
                         <span>{story.product}</span>
                         <span>{n.time}</span>
                       </span>
@@ -272,20 +271,28 @@ export default function Page() {
                 ))}
               </ul>
             </div>
-            <figcaption className="mt-6 leading-relaxed text-soft">{story.now}</figcaption>
           </figure>
-        </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-[10rem_1fr]">
-          <p className="font-hand text-3xl text-clay">What I did</p>
-          <p className="max-w-2xl text-lg leading-relaxed text-soft">{story.did}</p>
+          {/* The words, beside the pictures on wide screens */}
+          <div className="space-y-3 md:col-span-2 lg:col-span-1">
+            {[
+              ["The problem", story.before],
+              ["What I did", story.did],
+              ["The result", story.now],
+            ].map(([label, text]) => (
+              <div key={label}>
+                <p className="font-hand text-2xl leading-none text-clay">{label}</p>
+                <p className="mt-1 text-[0.95rem] leading-relaxed text-soft">{text}</p>
+              </div>
+            ))}
+            <p className="pt-1">
+              <a href={story.href} className={link}>
+                See {story.product}
+              </a>
+            </p>
+            <p className="text-xs text-faint">Checklist and notifications are illustrations, not real data.</p>
+          </div>
         </div>
-        <p className="mt-4 text-xs text-faint">Checklist and notifications are illustrations, not real data.</p>
-        <p className="mt-5">
-          <a href={story.href} className={link}>
-            See {story.product}
-          </a>
-        </p>
       </section>
 
       {/* Other work */}
