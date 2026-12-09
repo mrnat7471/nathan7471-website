@@ -139,8 +139,8 @@ export default function Page() {
           ))}
         </ol>
         <p className="mt-10 max-w-2xl font-serif text-xl italic leading-snug text-soft">
-          You can find someone cheaper. You won&apos;t find someone who&apos;s
-          stood in your reception and talked to your staff.
+          You could hire someone cheaper. But they won&apos;t have met your
+          team, seen how your business runs, or understood why you need it.
         </p>
       </section>
 
