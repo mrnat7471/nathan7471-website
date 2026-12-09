@@ -1,5 +1,6 @@
 import { DATA } from "@/data/resume";
 import Image, { type StaticImageData } from "next/image";
+import { LoopVideo } from "./loop-video";
 
 const bookUrl = DATA.calUrl || `mailto:${DATA.email}?subject=Let's%20have%20a%20chat`;
 const tilts = ["-rotate-2", "rotate-2", "-rotate-1", "rotate-3", "-rotate-3"];
@@ -219,7 +220,7 @@ export default function Page() {
           {DATA.chapters.map((c, i) => (
             <li
               key={c.title}
-              className="reveal relative grid gap-6 pb-12 pl-8 last:pb-0 md:grid-cols-[1fr_13rem] md:gap-10 md:pl-10"
+              className="reveal relative grid gap-6 pb-12 pl-8 last:pb-0 md:grid-cols-[1fr_18rem] md:gap-10 md:pl-10"
             >
               <span
                 aria-hidden
@@ -230,6 +231,16 @@ export default function Page() {
                 <h3 className="mt-1 font-serif text-2xl font-semibold">{c.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-soft">{c.text}</p>
               </div>
+              {c.video && c.poster && (
+                <figure
+                  className={`max-w-[18rem] bg-white p-2.5 pb-3 shadow-[0_10px_24px_rgba(60,40,30,0.18)] ${tilts[i % tilts.length]}`}
+                >
+                  <LoopVideo src={c.video} poster={c.poster} label={c.alt ?? ""} />
+                  {c.caption && (
+                    <figcaption className="pt-2 text-center font-hand text-xl">{c.caption}</figcaption>
+                  )}
+                </figure>
+              )}
               {c.photo && (
                 <div className="max-w-[13rem]">
                   <Polaroid

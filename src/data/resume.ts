@@ -85,6 +85,10 @@ export const DATA = {
     {
       when: "2018",
       title: "Plan A: be a pilot",
+      video: "/video/pilot.mp4",
+      poster: "/video/pilot.jpg",
+      alt: "Sixteen-year-old Nathan in headphones at the controls of a light aircraft",
+      caption: "at the controls, 2018",
       text: "Funny thing is, I never planned to be a programmer. At 16 I went to aviation college. A year in, I knew it wasn't right for me.",
     },
     {
@@ -117,7 +121,7 @@ export const DATA = {
       title: "Back in aviation, sort of",
       text: "I split my week between dispatching aircraft at Leeds Bradford Airport and building software through Omnibyte. The goal is to make Omnibyte my full-time job. If you're reading this, you might be part of how that happens.",
     },
-  ] as { when: string; title: string; text: string; photo?: StaticImageData; alt?: string; caption?: string }[],
+  ] as { when: string; title: string; text: string; photo?: StaticImageData; video?: string; poster?: string; alt?: string; caption?: string }[],
 
   // Client quotes; the "Kind words" section stays hidden while this is empty
   quotes: [] as { text: string; name: string; role: string }[],
