@@ -66,6 +66,10 @@ body::before {
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
     }
+    .pop {
+      animation: pop linear both;
+      animation-timeline: view();
+    }
     .settle {
       animation: settle linear both;
       animation-timeline: view();
@@ -90,6 +94,13 @@ body::before {
   from {
     opacity: 0;
     transform: translateY(-40px) rotate(-8deg) scale(1.04);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.95);
   }
 }
 

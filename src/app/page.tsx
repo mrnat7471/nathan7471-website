@@ -203,18 +203,84 @@ export default function Page() {
           From &ldquo;we&apos;ll find out at the audit&rdquo; to &ldquo;we found
           out this morning.&rdquo;
         </h2>
-        <div className="mt-8 grid gap-5 rounded-lg border border-line bg-card p-6 md:grid-cols-3 md:p-8">
-          {[
-            ["Before", story.before],
-            ["What I did", story.did],
-            ["Now", story.now],
-          ].map(([label, text]) => (
-            <div key={label}>
-              <p className="text-xs font-medium uppercase tracking-widest text-clay">{label}</p>
-              <p className="mt-2 leading-relaxed text-soft">{text}</p>
+        <div className="mt-12 grid items-start gap-14 md:grid-cols-2 md:gap-10">
+          {/* Before: a paper checklist with a missed box */}
+          <figure>
+            <p className="font-hand text-3xl text-clay">Before</p>
+            <div className="relative mx-auto mt-4 max-w-sm -rotate-2 rounded-md bg-[#fffdf7] px-7 pb-7 pt-10 shadow-[0_12px_28px_rgba(60,40,30,0.16)]">
+              <div aria-hidden className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rounded-md bg-ink/80" />
+              <p className="font-hand text-2xl">Daily checks</p>
+              <ul className="mt-3 space-y-2 font-hand text-xl text-biro">
+                {["Emergency trolley", "Fridge temperatures", "Oxygen levels", "Controlled drugs count", "Room cleaned"].map(
+                  (item, n) => (
+                    <li key={item} className="flex items-center gap-3 border-b border-[#dbe5ef] pb-1">
+                      <span className="grid size-5 place-items-center border border-biro/60 text-base leading-none">
+                        {n === 2 ? "" : "✓"}
+                      </span>
+                      <span className={n === 2 ? "relative" : ""}>
+                        {item}
+                        {n === 2 && (
+                          <span
+                            aria-hidden
+                            className="absolute -inset-x-3 -inset-y-1 rotate-[-3deg] rounded-[50%] border-2 border-[#c0392b]/70"
+                          />
+                        )}
+                      </span>
+                    </li>
+                  )
+                )}
+              </ul>
+              <p className="mt-4 rotate-[-2deg] font-hand text-xl leading-tight text-[#c0392b]">
+                missed&hellip; nobody knew until the audit, 3 weeks later
+              </p>
             </div>
-          ))}
+            <figcaption className="mt-6 leading-relaxed text-soft">{story.before}</figcaption>
+          </figure>
+
+          {/* Now: notifications that arrive as you scroll */}
+          <figure>
+            <p className="font-hand text-3xl text-clay">Now</p>
+            <div className="relative mx-auto mt-4 max-w-[19rem] rounded-[2.2rem] border-[10px] border-ink bg-[#ece3d6] px-3 pb-8 pt-10 shadow-[0_12px_28px_rgba(60,40,30,0.18)]">
+              <div aria-hidden className="absolute left-1/2 top-2 h-4 w-20 -translate-x-1/2 rounded-full bg-ink" />
+              <p className="text-center text-4xl font-light tracking-tight text-ink/80">09:42</p>
+              <ul className="mt-6 space-y-2.5">
+                {[
+                  { time: "09:01", title: "Oxygen levels check missed", body: "Treatment room 2 · was due 09:00", icon: "!" },
+                  { time: "09:15", title: "Reminder sent to shift lead", body: "Still outstanding · chasing automatically", icon: "↻" },
+                  { time: "09:42", title: "Oxygen levels checked", body: "Signed off · logged for the audit", icon: "✓" },
+                ].map((n, k) => (
+                  <li
+                    key={n.title}
+                    className="pop flex gap-3 rounded-2xl bg-white/95 p-3 shadow-sm"
+                    style={{ animationRange: `cover ${10 + k * 8}% cover ${25 + k * 8}%` }}
+                  >
+                    <span
+                      aria-hidden
+                      className={`grid size-8 shrink-0 place-items-center rounded-lg text-sm font-semibold text-white ${k === 2 ? "bg-[#3f7d4e]" : "bg-clay"}`}
+                    >
+                      {n.icon}
+                    </span>
+                    <span className="min-w-0 text-sm leading-snug">
+                      <span className="flex justify-between gap-2 text-xs text-faint">
+                        <span>{story.product}</span>
+                        <span>{n.time}</span>
+                      </span>
+                      <span className="block font-semibold">{n.title}</span>
+                      <span className="block text-soft">{n.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <figcaption className="mt-6 leading-relaxed text-soft">{story.now}</figcaption>
+          </figure>
         </div>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-[10rem_1fr]">
+          <p className="font-hand text-3xl text-clay">What I did</p>
+          <p className="max-w-2xl text-lg leading-relaxed text-soft">{story.did}</p>
+        </div>
+        <p className="mt-4 text-xs text-faint">Checklist and notifications are illustrations, not real data.</p>
         <p className="mt-5">
           <a href={story.href} className={link}>
             See {story.product}
