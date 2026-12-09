@@ -220,7 +220,7 @@ export default function Page() {
           {DATA.chapters.map((c, i) => (
             <li
               key={c.title}
-              className="reveal relative grid gap-6 pb-12 pl-8 last:pb-0 md:grid-cols-[1fr_18rem] md:gap-10 md:pl-10"
+              className="reveal relative grid gap-6 pb-12 pl-8 last:pb-0 md:grid-cols-[1fr_14rem] md:gap-10 md:pl-10"
             >
               <span
                 aria-hidden
@@ -233,7 +233,7 @@ export default function Page() {
               </div>
               {c.video && c.poster && (
                 <figure
-                  className={`max-w-[18rem] bg-white p-2.5 pb-3 shadow-[0_10px_24px_rgba(60,40,30,0.18)] ${tilts[i % tilts.length]}`}
+                  className={`max-w-[14rem] bg-white p-2.5 pb-3 shadow-[0_10px_24px_rgba(60,40,30,0.18)] ${tilts[i % tilts.length]}`}
                 >
                   <LoopVideo src={c.video} poster={c.poster} label={c.alt ?? ""} />
                   {c.caption && (

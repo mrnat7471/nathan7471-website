@@ -28,7 +28,7 @@ export function LoopVideo({ src, poster, label }: { src: string; poster: string;
       loop
       playsInline
       preload="none"
-      className="aspect-video w-full object-cover"
+      className="aspect-[9/16] w-full object-cover"
     />
   );
 }
