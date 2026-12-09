@@ -61,11 +61,57 @@ const link =
 // Media sits in the flow on phones, floats to the right of the story on wider screens
 const float = "mt-6 md:absolute md:right-0 md:top-0 md:mt-0 md:w-56 md:group-last:static";
 
+// Structured data so search engines and AI assistants know who Nathan is and what he offers
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${DATA.url}/#nathan`,
+      name: DATA.name,
+      url: DATA.url,
+      image: `${DATA.url}/opengraph-image.jpg`,
+      email: `mailto:${DATA.email}`,
+      jobTitle: "Software developer",
+      description: DATA.description,
+      address: { "@type": "PostalAddress", addressLocality: "Leeds", addressCountry: "GB" },
+      worksFor: { "@id": `${DATA.url}/#omnibyte` },
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "BPP University" },
+        { "@type": "EducationalOrganization", name: "Calderdale College" },
+      ],
+      knowsAbout: ["Bespoke software", "Web applications", "Next.js", "TypeScript", "Python", "Django", "PostgreSQL"],
+      sameAs: DATA.social.map((s) => s.href),
+    },
+    {
+      "@type": "Organization",
+      "@id": `${DATA.url}/#omnibyte`,
+      name: DATA.company,
+      url: "https://omnibyte.tech",
+      founder: { "@id": `${DATA.url}/#nathan` },
+    },
+    {
+      "@type": "ProfessionalService",
+      name: `${DATA.name}, bespoke software`,
+      url: DATA.url,
+      description: DATA.description,
+      provider: { "@id": `${DATA.url}/#nathan` },
+      areaServed: { "@type": "Country", name: "United Kingdom" },
+      address: { "@type": "PostalAddress", addressLocality: "Leeds", addressCountry: "GB" },
+    },
+    { "@type": "WebSite", name: DATA.name, url: DATA.url, inLanguage: "en-GB" },
+  ],
+};
+
 export default function Page() {
   const { hero, story } = DATA;
 
   return (
     <main className="mx-auto max-w-5xl px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* Hello */}
       <section className="grid items-center gap-12 py-16 md:grid-cols-[1.3fr_1fr] md:py-28">
         <div>

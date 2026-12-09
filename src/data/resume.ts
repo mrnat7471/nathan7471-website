@@ -12,7 +12,7 @@ export const DATA = {
   name: "Nathan Powell",
   url: "https://nathanpowell.uk",
   description:
-    "I'm Nathan, a Leeds-based software developer. I come and see how your business works, build the software your team actually needs, and stick around to look after it.",
+    "Leeds-based developer building bespoke software for UK businesses. I come and see how you work, build what your team needs, and look after it.",
   email: "nathan@omnibyte.tech",
   // When empty, booking buttons fall back to email
   calUrl: "https://cal.com/nathan-powell/quick-call",
