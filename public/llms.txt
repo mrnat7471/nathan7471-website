@@ -17,11 +17,10 @@
 ## Selected work
 
 - Checkalytics for NHS Milton Keynes Urgent Care Service: replaced paper checklists. Missed checks now notify the right person immediately, reminders chase them automatically, and managers see everything in one place instead of finding problems at audit time. https://checkalytics.com
-- Kartify: lap time and progress tracking for karting drivers. https://kartify.live
+- Kartify: a private, invite-only home for people who go karting together; plan nights out and see everyone's lap times. https://kartify.live
 - TrackSim: job logging for truck-simulator communities, built when the previous service (Navio) shut down in 2023. https://tracksim.app
-- Prime Logistics drivers' hub: platform for a community of 800+ drivers, maintained since 2021. https://primevtc.com
-- Simulator Hits: modern site, API and staff panel for an online radio station. https://simulatorhits.com
-- Mogul and DNA Financial Solutions: finance platforms built while employed at Roco Technology Group.
+- Prime Logistics drivers' hub: platform for a community of 950+ drivers, maintained since 2021. https://primevtc.com
+- Mogul (https://mogulsearch.com) and DNA Financial Solutions (https://dnafs.co.uk): finance platforms built while employed at Roco Technology Group.
 
 ## Background
 

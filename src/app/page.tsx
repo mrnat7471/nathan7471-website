@@ -295,18 +295,35 @@ export default function Page() {
         </div>
       </section>
 
-      {/* Other work */}
+      {/* Other work: live sites as taped-up browser windows */}
       <section className="reveal border-t border-dashed border-line py-16 md:py-20">
         <h2 className="font-serif text-3xl font-semibold">Other things I&apos;ve built</h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DATA.work.map((w) => (
+        <ul className="mt-12 grid gap-x-12 gap-y-14 md:grid-cols-2">
+          {DATA.work.map((w, i) => (
             <li key={w.title}>
-              <a
-                href={w.href}
-                className="block h-full rounded-lg border border-line bg-card p-5 transition-colors hover:border-clay"
-              >
-                <span className="font-serif text-lg font-semibold">{w.title} ↗</span>
-                <span className="mt-1 block text-sm leading-relaxed text-soft">{w.body}</span>
+              <a href={w.href} className="group block">
+                <div
+                  className={`relative overflow-hidden rounded-lg bg-white shadow-[0_12px_28px_rgba(60,40,30,0.16)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:rotate-0 ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+                >
+                  <div className="flex items-center gap-1.5 border-b border-line bg-card px-3 py-2">
+                    <span className="size-2.5 rounded-full bg-[#e8a598]" />
+                    <span className="size-2.5 rounded-full bg-[#ecd29a]" />
+                    <span className="size-2.5 rounded-full bg-[#b9d3a5]" />
+                    <span className="ml-3 truncate text-xs text-faint">{w.href.replace("https://", "")}</span>
+                  </div>
+                  <Image
+                    src={w.shot}
+                    alt={`The ${w.title} website`}
+                    sizes="(min-width: 768px) 470px, 100vw"
+                    placeholder="blur"
+                    className="w-full"
+                  />
+                </div>
+                <div className="mt-5 flex items-baseline justify-between gap-4">
+                  <h3 className="font-serif text-xl font-semibold group-hover:text-clay">{w.title} ↗</h3>
+                  <p className="shrink-0 -rotate-2 font-hand text-xl text-clay">{w.note}</p>
+                </div>
+                <p className="mt-1 leading-relaxed text-soft">{w.body}</p>
               </a>
             </li>
           ))}

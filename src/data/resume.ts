@@ -7,6 +7,10 @@ import spain from "@/photos/spain.jpg";
 import malta from "@/photos/malta.jpg";
 import rocoMatt from "@/photos/roco-matt.jpg";
 import airport from "@/photos/airport.jpg";
+import workTracksim from "@/photos/work-tracksim.jpg";
+import workPrime from "@/photos/work-prime.jpg";
+import workMogul from "@/photos/work-mogul.jpg";
+import workKartify from "@/photos/work-kartify.jpg";
 
 export const DATA = {
   name: "Nathan Powell",
@@ -49,31 +53,35 @@ export const DATA = {
     now: "The moment something's missed, the right person gets a notification. Reminders chase it automatically. Management can see everything in one place and deal with problems the same day, not at the next audit.",
   },
 
+  // Screenshots of the live sites, cropped above cookie banners
   work: [
     {
       title: "Kartify",
       href: "https://kartify.live",
-      body: "Lap times and progress tracking for karting drivers.",
+      shot: workKartify,
+      body: "A private home for the people you go karting with: plan the night, see who's going, and lap times turn up on their own.",
+      note: "every lap, with your crew",
     },
     {
       title: "TrackSim",
       href: "https://tracksim.app",
-      body: "Job logging for truck-sim communities. Drivers install it, and their jobs land straight in their company's hub.",
+      shot: workTracksim,
+      body: "Job logging for truck-sim communities. When Navio shut down in 2023, we built the replacement.",
+      note: "still going strong, 3 years on",
     },
     {
       title: "Prime Logistics",
       href: "https://primevtc.com",
-      body: "The hub behind a community of 800+ drivers, handling thousands of events a day. I've looked after it since 2021.",
-    },
-    {
-      title: "Simulator Hits",
-      href: "https://simulatorhits.com",
-      body: "Helped an online radio station move to a modern site, then built their API and staff panel.",
+      shot: workPrime,
+      body: "The drivers' hub behind one of the biggest truck-sim communities, handling thousands of events a day.",
+      note: "950+ drivers · since 2021",
     },
     {
       title: "Mogul & DNA",
       href: "https://mogulsearch.com",
-      body: "Finance comparison and brokerage platforms I built while working at Roco Technology Group.",
+      shot: workMogul,
+      body: "Property finance comparison for investors, and the platform behind a specialist finance brokerage.",
+      note: "built while at Roco",
     },
   ],
 
