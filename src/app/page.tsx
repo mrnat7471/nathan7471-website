@@ -15,7 +15,7 @@ function Polaroid({
 }: {
   photo: StaticImageData;
   alt: string;
-  caption: string;
+  caption?: string;
   tilt: string;
   position?: string;
   priority?: boolean;
@@ -23,7 +23,7 @@ function Polaroid({
 }) {
   return (
     <figure
-      className={`relative bg-white p-2.5 pb-3 shadow-[0_10px_24px_rgba(60,40,30,0.18)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:rotate-0 ${tilt}`}
+      className={`relative bg-white p-2.5 ${caption ? "pb-3" : "pb-12"} shadow-[0_10px_24px_rgba(60,40,30,0.18)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:rotate-0 ${tilt}`}
     >
       <Image
         src={photo}
@@ -34,9 +34,11 @@ function Polaroid({
         className="aspect-[4/5] w-full object-cover"
         style={{ objectPosition: position }}
       />
-      <figcaption className="pt-2 text-center font-hand text-xl leading-tight">
-        {caption}
-      </figcaption>
+      {caption && (
+        <figcaption className="pt-2 text-center font-hand text-xl leading-tight">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -63,20 +65,25 @@ export default function Page() {
       {/* Hello */}
       <section className="grid items-center gap-12 py-16 md:grid-cols-[1.3fr_1fr] md:py-28">
         <div>
-          <p className="mb-5 text-sm text-faint">Nathan Powell · Leeds, UK</p>
-          <h1 className="font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+          <p className="rise font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
+            Nathan Powell
+          </p>
+          <p className="rise mb-8 mt-1 text-base text-faint [animation-delay:80ms]">
+            Software developer · Leeds, UK
+          </p>
+          <h1 className="rise [animation-delay:160ms] font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             I build software for businesses I{" "}
             <span className="text-clay">actually understand.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-soft">
-            I&apos;m Nathan. I come and see how you work, build what your team
+          <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-soft [animation-delay:240ms]">
+            I come and see how you work, build what your team
             really needs, and stick around to look after it.
           </p>
-          <div className="mt-8">
+          <div className="rise mt-8 [animation-delay:320ms]">
             <Button href={bookUrl}>Book a 20-min chat →</Button>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-xs md:max-w-sm">
+        <div className="drop-in relative mx-auto w-full max-w-xs md:max-w-sm">
           <div
             aria-hidden
             className="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[#e6c896]/70"
@@ -91,7 +98,7 @@ export default function Page() {
       </section>
 
       {/* How I work */}
-      <section id="how" className="border-t border-dashed border-line py-16 md:py-20">
+      <section id="how" className="reveal border-t border-dashed border-line py-16 md:py-20">
         <h2 className="font-serif text-3xl font-semibold">How I work</h2>
         <ol className="mt-8 grid gap-5 md:grid-cols-3">
           {DATA.steps.map((step, i) => (
@@ -109,7 +116,7 @@ export default function Page() {
       </section>
 
       {/* The story */}
-      <section id="work" className="border-t border-dashed border-line py-16 md:py-20">
+      <section id="work" className="reveal border-t border-dashed border-line py-16 md:py-20">
         <p className="text-sm text-faint">
           {story.product} × {story.client}
         </p>
@@ -137,7 +144,7 @@ export default function Page() {
       </section>
 
       {/* Other work */}
-      <section className="border-t border-dashed border-line py-16 md:py-20">
+      <section className="reveal border-t border-dashed border-line py-16 md:py-20">
         <h2 className="font-serif text-3xl font-semibold">Other things I&apos;ve built</h2>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {DATA.work.map((w) => (
@@ -155,7 +162,7 @@ export default function Page() {
       </section>
 
       {/* Life lately */}
-      <section id="life" className="border-t border-dashed border-line py-16 md:py-20">
+      <section id="life" className="reveal border-t border-dashed border-line py-16 md:py-20">
         <h2 className="font-serif text-3xl font-semibold">Life lately</h2>
         <div className="mt-4 max-w-2xl space-y-3 text-lg leading-relaxed text-soft">
           <p>
@@ -170,7 +177,7 @@ export default function Page() {
         </div>
         <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
           {DATA.travel.map((t, i) => (
-            <li key={t.caption}>
+            <li key={t.caption} className="settle" style={{ animationRange: `entry ${i * 6}% cover ${30 + i * 6}%` }}>
               <Polaroid
                 {...t}
                 tilt={tilts[i % tilts.length]}
@@ -182,7 +189,7 @@ export default function Page() {
       </section>
 
       {/* CV */}
-      <section id="cv" className="border-t border-dashed border-line py-16 md:py-20">
+      <section id="cv" className="reveal border-t border-dashed border-line py-16 md:py-20">
         <h2 className="font-serif text-3xl font-semibold">The boring-but-useful bit</h2>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           {[
@@ -213,7 +220,7 @@ export default function Page() {
       </section>
 
       {/* Let's chat */}
-      <section id="contact" className="border-t border-dashed border-line py-16 md:py-24">
+      <section id="contact" className="reveal border-t border-dashed border-line py-16 md:py-24">
         <h2 className="font-serif text-3xl font-semibold md:text-4xl">
           Got something that isn&apos;t working?
         </h2>

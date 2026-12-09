@@ -19,7 +19,6 @@ export const DATA = {
   hero: {
     photo: dinner,
     alt: "Nathan smiling at a dinner table on a terrace, mountains behind him at dusk",
-    caption: "dinner in Turkey",
   },
 
   steps: [
@@ -51,7 +50,7 @@ export const DATA = {
     {
       title: "Kartify",
       href: "https://kartify.live",
-      body: "Lap times and progress tracking for karting drivers. Built by Pole Position, my own company.",
+      body: "Lap times and progress tracking for karting drivers.",
     },
     {
       title: "TrackSim",
@@ -84,7 +83,6 @@ export const DATA = {
   ],
 
   jobs: [
-    { when: "2025 – now", what: "Founder, Pole Position Technologies (Kartify)" },
     { when: "2022 – now", what: "Founder, Omnibyte Technologies" },
     { when: "2021 – 2025", what: "Software Engineer, Roco Technology Group" },
     { when: "2020 – 2022", what: "Freelance web developer" },
