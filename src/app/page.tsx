@@ -303,9 +303,9 @@ export default function Page() {
                 <h3 className="font-hand text-3xl leading-8 text-clay">{heading as string}</h3>
                 <dl>
                   {(rows as { when: string; what: string }[]).map((r) => (
-                    <div key={r.what} className="grid grid-cols-[6.5rem_1fr] gap-x-3">
+                    <div key={r.what} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-x-3">
                       <dt className="font-hand text-xl leading-8 text-soft">{r.when}</dt>
-                      <dd className="leading-8">{r.what}</dd>
+                      <dd className="font-hand text-[1.4rem] leading-8 text-biro">{r.what}</dd>
                     </div>
                   ))}
                 </dl>
@@ -313,8 +313,8 @@ export default function Page() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8">
-            <p className="text-soft">
-              <span className="font-hand text-xl text-clay">tools: </span>
+            <p className="font-hand text-[1.4rem] text-biro">
+              <span className="text-clay">tools: </span>
               Next.js, TypeScript, Python/Django, PostgreSQL
             </p>
             <a

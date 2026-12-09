@@ -13,6 +13,7 @@ const config: Config = {
         faint: "#7a6253",
         // darker than the mockup's #b5552f so text links pass WCAG AA on paper
         clay: "#a3471f",
+        biro: "#2b3f6b",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
