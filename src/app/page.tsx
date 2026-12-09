@@ -58,6 +58,9 @@ function Button({ href, children }: { href: string; children: React.ReactNode })
 const link =
   "text-clay underline decoration-1 underline-offset-4 hover:decoration-2";
 
+// Media sits in the flow on phones, floats to the right of the story on wider screens
+const float = "mt-6 md:absolute md:right-0 md:top-0 md:mt-0 md:w-56 md:group-last:static";
+
 export default function Page() {
   const { hero, story } = DATA;
 
@@ -220,20 +223,20 @@ export default function Page() {
           {DATA.chapters.map((c, i) => (
             <li
               key={c.title}
-              className="reveal relative grid gap-6 pb-12 pl-8 last:pb-0 md:grid-cols-[1fr_14rem] md:gap-10 md:pl-10"
+              className="reveal group relative pb-12 pl-8 last:pb-0 md:pl-10 md:last:grid md:last:grid-cols-[1fr_14rem] md:last:gap-10"
             >
               <span
                 aria-hidden
                 className="absolute -left-[9px] top-2 size-4 rounded-full border-2 border-clay bg-paper"
               />
-              <div className="max-w-2xl">
+              <div className="max-w-2xl md:pr-64 lg:pr-0">
                 <p className="font-hand text-2xl leading-none text-clay">{c.when}</p>
                 <h3 className="mt-1 font-serif text-2xl font-semibold">{c.title}</h3>
                 <p className="mt-2 text-lg leading-relaxed text-soft">{c.text}</p>
               </div>
               {c.video && c.poster && (
                 <figure
-                  className={`max-w-[14rem] bg-white p-2.5 pb-3 shadow-[0_10px_24px_rgba(60,40,30,0.18)] ${tilts[i % tilts.length]}`}
+                  className={`${float} max-w-[14rem] bg-white p-2.5 pb-3 shadow-[0_10px_24px_rgba(60,40,30,0.18)] ${tilts[i % tilts.length]}`}
                 >
                   <LoopVideo src={c.video} poster={c.poster} label={c.alt ?? ""} />
                   {c.caption && (
@@ -242,7 +245,7 @@ export default function Page() {
                 </figure>
               )}
               {c.photo && (
-                <div className="max-w-[13rem]">
+                <div className={`${float} max-w-[13rem]`}>
                   <Polaroid
                     photo={c.photo}
                     alt={c.alt ?? ""}
