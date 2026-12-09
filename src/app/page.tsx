@@ -108,16 +108,17 @@ export default function Page() {
           />
           <p
             aria-hidden
-            className="rise absolute -left-28 bottom-16 hidden -rotate-6 font-hand text-2xl text-soft [animation-delay:1.2s] lg:block"
+            className="rise absolute -top-20 right-16 z-20 hidden rotate-3 font-hand text-2xl text-soft [animation-delay:1.2s] lg:block"
           >
             that&apos;s me
-            <svg viewBox="0 0 60 30" className="ml-1 inline h-6 w-12 text-soft">
+            <svg viewBox="0 0 48 48" className="-mt-1 ml-auto mr-10 block h-12 w-12 text-soft">
               <path
-                d="M2 8 C 20 2, 38 4, 54 20 M54 20 L 44 19 M54 20 L 52 10"
+                d="M40 4 C 38 22, 26 34, 10 42 M10 42 L 13 31 M10 42 L 21 43"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="2.2"
                 strokeLinecap="round"
+                strokeLinejoin="round"
               />
             </svg>
           </p>
