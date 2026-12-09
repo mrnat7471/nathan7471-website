@@ -73,7 +73,25 @@ export default function Page() {
           </p>
           <h1 className="rise [animation-delay:160ms] font-serif text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
             I build software for businesses I{" "}
-            <span className="text-clay">actually understand.</span>
+            <span className="text-clay">actually </span>
+            <span className="relative inline-block text-clay">
+              understand.
+              <svg
+                aria-hidden
+                viewBox="0 0 300 20"
+                preserveAspectRatio="none"
+                className="scribble absolute -bottom-2 left-0 h-3 w-full text-clay/70"
+              >
+                <path
+                  d="M3 13 C 60 4, 120 16, 180 8 S 270 6, 297 11"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  pathLength={1}
+                />
+              </svg>
+            </span>
           </h1>
           <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-soft [animation-delay:240ms]">
             I come and see how you work, build what your team
@@ -88,6 +106,21 @@ export default function Page() {
             aria-hidden
             className="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-3 bg-[#e6c896]/70"
           />
+          <p
+            aria-hidden
+            className="rise absolute -left-28 bottom-16 hidden -rotate-6 font-hand text-2xl text-soft [animation-delay:1.2s] lg:block"
+          >
+            that&apos;s me
+            <svg viewBox="0 0 60 30" className="ml-1 inline h-6 w-12 text-soft">
+              <path
+                d="M2 8 C 20 2, 38 4, 54 20 M54 20 L 44 19 M54 20 L 52 10"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </p>
           <Polaroid
             {...hero}
             tilt="rotate-3"
@@ -100,12 +133,12 @@ export default function Page() {
       {/* How I work */}
       <section id="how" className="reveal border-t border-dashed border-line py-16 md:py-20">
         <h2 className="font-serif text-3xl font-semibold">How I work</h2>
-        <ol className="mt-8 grid gap-5 md:grid-cols-3">
+        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
           {DATA.steps.map((step, i) => (
-            <li key={step.title} className="rounded-lg border border-line bg-card p-6">
-              <span className="block font-serif text-4xl text-clay">{i + 1}</span>
-              <p className="mt-3 font-semibold">{step.title}</p>
-              <p className="mt-1 leading-relaxed text-soft">{step.body}</p>
+            <li key={step.title} className="border-t-2 border-clay/30 pt-5">
+              <span className="font-hand text-4xl leading-none text-clay">{i + 1}.</span>
+              <p className="mt-2 font-serif text-xl font-semibold">{step.title}</p>
+              <p className="mt-2 leading-relaxed text-soft">{step.body}</p>
             </li>
           ))}
         </ol>
@@ -159,6 +192,40 @@ export default function Page() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Kind words: hidden until real quotes are added to DATA.quotes */}
+      {DATA.quotes.length > 0 && (
+        <section className="reveal border-t border-dashed border-line py-16 md:py-20">
+          <h2 className="font-serif text-3xl font-semibold">Kind words</h2>
+          <ul className="mt-10 grid gap-8 md:grid-cols-2">
+            {DATA.quotes.map((q, i) => (
+              <li
+                key={q.name}
+                className={`bg-[#fdf3c8] p-7 shadow-[0_8px_18px_rgba(60,40,30,0.12)] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+              >
+                <blockquote className="font-serif text-lg leading-relaxed">&ldquo;{q.text}&rdquo;</blockquote>
+                <p className="mt-4 font-hand text-2xl">{q.name}</p>
+                <p className="text-sm text-soft">{q.role}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* How I got here */}
+      <section className="reveal border-t border-dashed border-line py-16 md:py-20">
+        <div className="grid gap-8 md:grid-cols-[10rem_1fr]">
+          <p className="font-hand text-2xl text-soft md:pt-2 md:text-right">the short version</p>
+          <div className="max-w-2xl">
+            <h2 className="font-serif text-3xl font-semibold">How I got here</h2>
+            <div className="mt-5 space-y-4 font-serif text-xl leading-relaxed text-soft">
+              {DATA.origin.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Life lately */}

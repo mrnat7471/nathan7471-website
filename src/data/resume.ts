@@ -74,6 +74,16 @@ export const DATA = {
     },
   ],
 
+  // Draft from the CV facts; Nathan to check the wording
+  origin: [
+    "I did a BTEC in Computing at Calderdale College, and by 18 I was freelancing, building websites for anyone who'd let me.",
+    "In 2021 I joined Roco Technology Group as a software engineer and kept studying alongside the job, first with Estio and then a degree at BPP.",
+    "In 2022, at 19, I started Omnibyte. Since 2025 it's been my full-time focus: working directly with businesses like the urgent care team in Milton Keynes, and looking after what we build together.",
+  ],
+
+  // Client quotes; the "Kind words" section stays hidden while this is empty
+  quotes: [] as { text: string; name: string; role: string }[],
+
   travel: [
     { photo: poland, caption: "Kraków in the snow", alt: "Wawel Castle's yellow walls under a blue sky, snow on the ground" },
     { photo: portugal, caption: "beach walks in Portugal", alt: "A sandy beach with waves and palm trees under a cloudy sky" },
