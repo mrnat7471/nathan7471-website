@@ -114,7 +114,7 @@ export default function Page() {
       />
       {/* Hello */}
       <section className="grid items-center gap-12 py-16 md:grid-cols-[1.3fr_1fr] md:py-28">
-        <div>
+        <div className="text-center md:text-left">
           <p className="rise font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
             Nathan Powell
           </p>
@@ -143,7 +143,7 @@ export default function Page() {
               </svg>
             </span>
           </h1>
-          <p className="rise mt-6 max-w-lg text-lg leading-relaxed text-soft [animation-delay:240ms]">
+          <p className="rise mx-auto mt-6 max-w-lg text-lg md:mx-0 leading-relaxed text-soft [animation-delay:240ms]">
             I come and see how you work, build what your team
             really needs, and stick around to look after it.
           </p>
